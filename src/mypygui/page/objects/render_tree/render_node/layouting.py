@@ -98,6 +98,7 @@ class layouter:
                 layouter.set_offset_1(node)
                 layouter.set_render_info_position(node)
                 content_size = layouter.layout_children(node, node.layout_information.content_width, skip_node=skip_node) if node is not skip_node else (node.layout_information.content_width, node.layout_information.content_height) # Layout the children
+                
                 if node.layout_information.height is None: # Implicitly set the height if needed
                     node.layout_information.content_height = content_size[1]
                     node.layout_information.height = node.layout_information.content_height + node.layout_information.padding_bottom + node.layout_information.padding_top + 2 * node.layout_information.border_width
@@ -105,7 +106,6 @@ class layouter:
                     
                 node.layout_information.content_size_width = content_size[0]
                 node.layout_information.content_size_height = content_size[1]
-
                 #region offset positions based on position
                 layouter.set_offset_2(node)
                 layouter.set_render_info_position(node)
@@ -127,8 +127,8 @@ class layouter:
                 node.layout_information.width = node.layout_information.content_width + node.layout_information.padding_left + node.layout_information.padding_right + 2 * node.layout_information.border_width
                 node.layout_information.height = node.layout_information.content_height + node.layout_information.padding_bottom + node.layout_information.padding_top + 2 * node.layout_information.border_width
                 if node is not skip_node:layouter.validate_size(node) # Validate the size
-                node.layout_information.content_size_height = content_size[1]
                 node.layout_information.content_size_width = content_size[0]
+                node.layout_information.content_size_height = content_size[1]
 
                 
 
@@ -155,13 +155,13 @@ class layouter:
                     node.layout_information.content_height = content_size[1]
                     node.layout_information.height = node.layout_information.content_height + node.layout_information.padding_bottom + node.layout_information.padding_top + 2 * node.layout_information.border_width
                     
-                node.layout_information.content_size_height = content_size[1]
-                node.layout_information.content_size_height = content_size[0]
 
                 if node.layout_information.width is None: # Implicitly set the height if needed
                     node.layout_information.content_width = content_size[0]
                     node.layout_information.width = node.layout_information.content_width + node.layout_information.padding_left + node.layout_information.padding_right + 2 * node.layout_information.border_width
                 if node is not skip_node:layouter.validate_size(node) # Validate the size
+                node.layout_information.content_size_width = content_size[0]
+                node.layout_information.content_size_height = content_size[1]
                 #region offset positions based on position
                 layouter.set_offset_2(node)
                 layouter.set_render_info_position(node)

@@ -70,7 +70,7 @@ class RootRenderNode(RenderNode):
         self.dom_node.event_emitter.subscribe(Event.Types.resize, lambda e:self.request_reflow())
         
         self._window_provider.main_composite.canvas.config(bg=self.render_information.background_color, scrollregion=(0, 0, self.layout_information.content_size_width, self.layout_information.content_size_height))
-        for z_index in self.slaves:
+        for z_index in sorted(self.slaves):
             for slave in self.slaves[z_index]:
                 slave.paint(self._window_provider.main_composite)
 
@@ -87,7 +87,7 @@ class RootRenderNode(RenderNode):
         self._set_render_informaiton()
         if self.dom_node is None:return
         self._window_provider.main_composite.canvas.config(bg=self.render_information.background_color, scrollregion=(0, 0, self.layout_information.content_size_width, self.layout_information.content_size_height))
-        for z_index in self.slaves:
+        for z_index in sorted(self.slaves):
             for slave in self.slaves[z_index]:
                 slave.repaint()
 RootRenderNode.__register_serializer__()

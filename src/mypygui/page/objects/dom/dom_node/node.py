@@ -135,7 +135,7 @@ class DOMNode(Object):
             result.extend(child.get_elements_by_tag_name(tag_name))
         return result
 
-    def append_child(self, node : DOMNode):
+    def append_child(self, node : DOMNode, _reflow=True):
         '''
         Adds an element to the dom 
         Sets its render nodes, calculates heirarchy and triggers a relayout
@@ -152,13 +152,16 @@ class DOMNode(Object):
             return get_root(dom_node.parent)
         
         closest_relative = self.render_node.closest_relative
+        if self.styles.position == css.Position.absolute:
+            closest_relative = self.render_node
         root = get_root(self)
 
         self.children.append(node)
         node.render_node.set_heirarchy(closest_relative, root.render_node)
         
         # Trigger layout
-        root.render_node.request_reflow()  
+        if _reflow:
+            root.render_node.request_reflow()  
 
     def __eq__(self, other):
         return other is self      

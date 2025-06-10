@@ -3,7 +3,7 @@ elems = document.get_elements_by_tag_name('img')
 xs = document.get_elements_by_class_name('img-container')[0]
 # xs.event_emitter.subscribe(Event.Types.hover_start,lambda e: print(xs.state))
 def on_click(e):
-    return reload_page()
+    # return reload_page()
     redirect(document.root_directory._uri.make("./page2.html"))
     # e.target.remove()
     # if len(xs.children) == 0:

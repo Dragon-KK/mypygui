@@ -21,8 +21,8 @@ class ImageRenderNode(RenderNode):
                 self.image = Image(r)
                 if self.render_information is None:return
                 # TODO: Some errors occur sometimes when this part has to be done (i think its because of some case where the image is resolved like little fast but not too fast also)
+                self.after_layout() # LIMIT: Move this to the layouting stage cause this will cause slowdowns (will it tho? cause the promise is fulfilled in the resource request loop)
                 if self.render_information.context is not None: # If the image was loaded after the initial paint we must update the image
-                    self.after_layout() # LIMIT: Move this to the layouting stage cause this will cause slowdowns (will it tho? cause the promise is fulfilled in the resource request loop)
                     self.repaint()
             self.dom_node.image.then(set_image)
 

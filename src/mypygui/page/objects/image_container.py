@@ -21,7 +21,8 @@ class Image:
             self.size = self.true_size
             return
         
-        self.photo_image = PIL.ImageTk.PhotoImage(self.true_image.resize((new_width, new_height)))
+        self.photo_image = PIL.ImageTk.PhotoImage(self.true_image.resize((new_width, new_height))) if new_height > 0 and new_width > 0 else None
+
         self.size = (new_width, new_height)
 
     def __repr__(self):

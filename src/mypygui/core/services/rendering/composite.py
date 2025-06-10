@@ -49,8 +49,8 @@ class Composite:
     def create_txt_element(self, render_information : RenderInformationContainer, text : str) -> Context:
         '''Creates a text type of element (text)'''
         ctx = Context()
-
         ctx.txt_token = self.canvas.create_text(render_information.x + render_information.offset_x,render_information.y + render_information.offset_y,text=text,fill=render_information.foregound_color,font=render_information.font, anchor=tk.NW)
+        self.canvas.itemconfig(ctx.txt_token,fill=render_information.foreground_color)
         ctx.bnd_token = ctx.txt_token
         return ctx
 
@@ -79,7 +79,7 @@ class Composite:
     def create_composite(self, node : RenderNode) -> (Composite, Context):
         '''NOTE: Composited elements are treated as box elements but border radius is not applied'''
         ctx = Context()
-        canvas = tk.Canvas(scrollregion=(0, 0, max(node.layout_information.content_size_width, 1), max(1, node.layout_information.content_size_height)),closeenough=0,highlightthickness=0, borderwidth=0, yscrollincrement=1, xscrollincrement=1, background=node.render_information.background_color if node.render_information.background_color else 'black')
+        canvas = tk.Canvas(scrollregion=(0, 0, max(node.layout_information.content_size_width, node.layout_information.width if node.layout_information.width is not None else 0, 1), max(1, node.layout_information.content_size_height,  node.layout_information.height if node.layout_information.height is not None else 0)),closeenough=0,highlightthickness=0, borderwidth=0, yscrollincrement=1, xscrollincrement=1, background=node.render_information.background_color if node.render_information.background_color else 'black')
         ctx.bnd_token = self.canvas.create_window(node.render_information.x + node.render_information.offset_x, node.render_information.y + node.render_information.offset_y, window = canvas, width = max(1, node.render_information.width), height = max(1, node.render_information.height), anchor=tk.NW)
         return Composite(canvas, node), ctx
 
@@ -90,7 +90,7 @@ class Composite:
             node.render_information.x + node.render_information.offset_x, node.render_information.y + node.render_information.offset_y
         )
         self.canvas.itemconfig(node.render_information.context.bnd_token, width = max(1, node.render_information.width), height = max(1, node.render_information.height))
-        node.own_composite.canvas.config(scrollregion=(0, 0, max(node.layout_information.content_size_width, 1), max(1, node.layout_information.content_size_height)), background=node.render_information.background_color if node.render_information.background_color else 'black')
+        node.own_composite.canvas.config(scrollregion=(0, 0, max(node.layout_information.content_size_width, node.layout_information.width if node.layout_information.width is not None else 0, 1), max(1, node.layout_information.content_size_height, node.layout_information.height if node.layout_information.height is not None else 0)), background=node.render_information.background_color if node.render_information.background_color else 'black')
     
     def paint_image(self, render_information : RenderInformationContainer, image : Image) -> int:
         return self.canvas.create_image(

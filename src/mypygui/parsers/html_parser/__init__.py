@@ -39,7 +39,7 @@ class HTMLParser(HTMLParserBase):
         elem = DOMNode(
             parent=self.stack[-1],
             tag=tag,
-            attrs=Object(**attrs),
+            attrs=Object(**dict((k,v if v is not None else True) for k,v in attrs.items())),
             id=attrs.get('id') if attrs.get('id') is not None else None,
             class_list=ClassList() if attrs.get('class') is None else ClassList(*attrs['class'].split())
         )

@@ -41,7 +41,7 @@ class TextRenderNode(RenderNode):
             self.paint(self.master_composite)
             return
         self._set_render_information()
-
+        if self.master_composite is None:return
         self.master_composite.update_txt_element(self.render_information, self.dom_node.content)
 
 

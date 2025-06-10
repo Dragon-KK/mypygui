@@ -197,7 +197,7 @@ class RenderNode(Object):
             composite.canvas.tag_bind(self.render_information.context.bnd_token, '<Enter>', lambda e: self.dom_node.event_emitter.dispatch(Event(Event.Types.enter, self.dom_node, True, _e = e)) if self.dom_node is not None else None)
             composite.canvas.tag_bind(self.render_information.context.bnd_token, '<Leave>', lambda e: self.dom_node.event_emitter.dispatch(Event(Event.Types.leave, self.dom_node, True, _e = e)) if self.dom_node is not None else None)
 
-        for z_index in self.slaves:
+        for z_index in sorted(self.slaves):
             for slave in self.slaves[z_index]:
                 slave.paint(composite if not self.needs_composite else self.own_composite)
 
@@ -264,7 +264,7 @@ class RenderNode(Object):
             self.master_composite.update_box_element(self.render_information)
 
 
-        for z_index in self.slaves:
+        for z_index in sorted(self.slaves):
             for slave in self.slaves[z_index]:
                 slave.repaint()
 
