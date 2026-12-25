@@ -19,7 +19,7 @@ browser_window = mypygui.BrowserWindow()
 
 # TODO: Fix the absolute position bug where the position is like not set still
 # my_uri = mypygui.fs.URI.from_local_path_string(__file__).parent.join('examples/html', 'page2.html')
-my_uri = mypygui.fs.URI.from_local_path_string(r'C:\Users\kaush\Google Drive\My Code\Python\mypygui\examples\html\index.html')
+my_uri = mypygui.fs.URI.from_local_path_string(__file__).parent.join('examples/html', 'index.html')
 browser_window.on_ready\
 .then(
     lambda _: browser_window.load_page(
